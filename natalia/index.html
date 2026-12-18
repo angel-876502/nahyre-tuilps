@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roses for Natalia</title>
+<meta name="claude:search" content="An animated bouquet of red roses drawn entirely from text characters on a dark canvas. The bouquet grows, blooms, sways in warm sunset light while petals drift down; you can pause or replay it. Looks like ASCII art or a generative-art demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#050505;--fg:#e9e2dc;--dim:#9b928c;--pink:#ff4d6d;--deep:#ce1e56;--line:#1d1a1a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:16px/1.6 "JetBrains Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+a{color:var(--pink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px;display:grid;gap:28px}
+.nav{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:13px;letter-spacing:.04em}
+.nav b{color:var(--pink);font-weight:700}
+.hero{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.hero{grid-template-columns:1fr minmax(320px,440px);gap:56px}}
+h1{font:600 clamp(40px,7vw,76px)/1 Fraunces,Georgia,serif;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{color:var(--pink);font-style:italic;font-weight:400}
+.lead{color:var(--dim);max-width:34em;margin:0 0 24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;color:var(--fg);background:transparent;border:1px solid #3a3333;border-radius:999px;padding:9px 20px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+button:hover{border-color:var(--pink);color:var(--pink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.hint{margin-top:14px;font-size:12px;color:#6d6560}
+.frame{width:100%;border-radius:14px;overflow:hidden;background:#050505;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(220,40,80,.3);opacity:0;transition:opacity .8s}
+body.ready .frame{opacity:1}
+canvas{display:block;width:100%}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:#6d6560;font-size:12px}
+</style>
+<main class="wrap">
+  <div class="nav"><span><b>&#10047;</b> rose.ascii</span><span>for Natalia</span></div>
+  <section class="hero">
+    <div>
+      <div class="btns">
+        <button id="pause" aria-pressed="false">Pause</button>
+        <button id="replay">Replay</button>
+      </div>
+      
+    </div>
+    <div class="frame"><canvas id="stage" role="img" aria-label="Animated bouquet of red roses drawn in text characters"></canvas></div>
+  </section>
+</main>
+<footer>Rendered live in your browser from text characters.</footer>
+<script src="rose.js"></script>
+</body>
+</html>
